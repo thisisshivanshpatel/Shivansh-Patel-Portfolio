@@ -1,7 +1,10 @@
-import React from "react";
-
 export default function Portfolio() {
-  const primaryColor = "#6FAF4F";
+  const primaryColor = "#5478FF";
+
+  // Font variables
+  const headingFont = { fontFamily: "'Outfit', sans-serif" };
+  const bodyFont = { fontFamily: "'Inter', sans-serif" };
+  const monoFont = { fontFamily: "'Fira Code', monospace" };
 
   const skills = [
     { category: "Programming Languages", items: "JavaScript, Java, C++" },
@@ -48,15 +51,20 @@ export default function Portfolio() {
 
   return (
     <div
-      className="min-h-screen font-sans text-gray-800 bg-gray-50 selection:text-white"
-      style={{ "--tw-selection-bg": primaryColor } as React.CSSProperties}
+      className="min-h-screen text-gray-800 bg-gray-50 selection:text-white"
+      style={
+        {
+          ...bodyFont,
+          "--tw-selection-bg": primaryColor,
+        } as React.CSSProperties
+      }
     >
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-white shadow-sm">
+      <nav className="sticky top-0 z-50 border-b border-gray-100 shadow-sm bg-white/90 backdrop-blur-md">
         <div className="flex items-center justify-between max-w-6xl px-6 py-4 mx-auto">
           <h1
             className="text-2xl font-extrabold tracking-tight"
-            style={{ color: primaryColor }}
+            style={{ ...headingFont, color: primaryColor }}
           >
             Shivansh Patel
           </h1>
@@ -79,8 +87,8 @@ export default function Portfolio() {
           </div>
           <a
             href="Resume/Shivansh patel.pdf"
-            className="px-5 py-2 text-white transition-opacity rounded-md shadow hover:opacity-90"
-            style={{ backgroundColor: primaryColor }}
+            style={{ ...headingFont, backgroundColor: primaryColor }}
+            className="px-5 py-2 font-bold text-white transition-opacity rounded-md shadow hover:opacity-90"
           >
             Resume
           </a>
@@ -88,7 +96,7 @@ export default function Portfolio() {
       </nav>
 
       {/* Hero Section */}
-      <header className="flex flex-col items-center max-w-6xl gap-10 px-6 py-20 mx-auto md:flex-row">
+      <header className="flex flex-col items-center max-w-6xl gap-10 px-6 py-24 mx-auto md:flex-row">
         <img
           src="https://media.licdn.com/dms/image/v2/D4D03AQES5Inb1u8eCw/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1689574663989?e=1776902400&v=beta&t=eOhYpIAYDut2CBuFrVsQeUSwiU6dWd9WlqzgJepBp6U"
           alt="Shivansh Patel"
@@ -96,18 +104,24 @@ export default function Portfolio() {
           style={{ borderColor: primaryColor }}
         />
         <div className="text-center md:text-left">
-          <h2 className="mb-4 text-5xl font-bold text-gray-900">
+          <h2
+            className="mb-4 text-5xl font-extrabold tracking-tight text-gray-900"
+            style={headingFont}
+          >
             Hi, I'm <span style={{ color: primaryColor }}>Shivansh</span>
           </h2>
-          <p className="max-w-2xl mb-6 text-xl leading-relaxed text-gray-600">
+          <p className="max-w-2xl mb-8 text-xl leading-relaxed text-gray-600">
             I'm a Full Stack Developer with expertise in building scalable web
             applications. Learning to code gave me problem-solving skills and a
             technical way to communicate ideas.
           </p>
-          <div className="flex justify-center gap-4 md:justify-start">
+          <div
+            className="flex justify-center gap-4 md:justify-start"
+            style={headingFont}
+          >
             <a
               href="#contact"
-              className="px-6 py-3 font-semibold text-white transition-transform rounded-lg shadow-md hover:-translate-y-1"
+              className="px-6 py-3 font-bold text-white transition-transform rounded-lg shadow-md hover:-translate-y-1"
               style={{ backgroundColor: primaryColor }}
             >
               Connect With Me
@@ -116,7 +130,7 @@ export default function Portfolio() {
               href="https://github.com/thisisshivanshpatel"
               target="_blank"
               rel="noreferrer"
-              className="px-6 py-3 font-semibold text-white transition-transform bg-gray-800 rounded-lg shadow-md hover:-translate-y-1"
+              className="px-6 py-3 font-bold text-white transition-transform bg-gray-900 rounded-lg shadow-md hover:-translate-y-1"
             >
               View GitHub
             </a>
@@ -125,11 +139,11 @@ export default function Portfolio() {
       </header>
 
       {/* Skills Section */}
-      <section id="about" className="py-16 bg-white border-gray-200 border-y">
+      <section id="about" className="py-20 bg-white border-gray-200 border-y">
         <div className="max-w-6xl px-6 mx-auto">
           <h3
-            className="mb-8 text-3xl font-bold text-center"
-            style={{ color: primaryColor }}
+            className="mb-10 text-3xl font-extrabold text-center"
+            style={{ ...headingFont, color: primaryColor }}
           >
             Technical Skills
           </h3>
@@ -139,10 +153,18 @@ export default function Portfolio() {
                 key={index}
                 className="p-6 transition-shadow border border-gray-100 shadow-sm rounded-xl hover:shadow-md bg-gray-50"
               >
-                <h4 className="mb-2 text-lg font-bold text-gray-800">
+                <h4
+                  className="mb-3 text-lg font-bold text-gray-900"
+                  style={headingFont}
+                >
                   {skill.category}
                 </h4>
-                <p className="text-gray-600">{skill.items}</p>
+                <p
+                  className="text-sm leading-relaxed text-gray-700"
+                  style={monoFont}
+                >
+                  {skill.items}
+                </p>
               </div>
             ))}
           </div>
@@ -150,38 +172,59 @@ export default function Portfolio() {
       </section>
 
       {/* Experience Section */}
-      <section id="experience" className="max-w-6xl px-6 py-20 mx-auto">
+      <section id="experience" className="max-w-6xl px-6 py-24 mx-auto">
         <h3
-          className="mb-10 text-3xl font-bold text-center"
-          style={{ color: primaryColor }}
+          className="mb-12 text-3xl font-extrabold text-center"
+          style={{ ...headingFont, color: primaryColor }}
         >
           Work Experience
         </h3>
-        <div className="space-y-12">
+        <div className="space-y-8">
           {/* Experience Item 1 */}
-          <div className="flex flex-col gap-6 p-8 bg-white border border-gray-100 shadow-sm md:flex-row rounded-2xl">
+          <div className="flex flex-col gap-6 p-8 transition-shadow bg-white border border-gray-100 shadow-sm md:flex-row rounded-2xl hover:shadow-md">
             <div className="md:w-1/4">
-              <h4 className="text-xl font-bold text-gray-900">Green Story</h4>
-              <p style={{ color: primaryColor }} className="font-medium">
+              <h4
+                className="text-xl font-extrabold text-gray-900"
+                style={headingFont}
+              >
+                Green Story
+              </h4>
+              <p
+                style={{ ...monoFont, color: primaryColor }}
+                className="mt-2 text-sm"
+              >
                 Jul 2022 - Present
               </p>
             </div>
             <div className="md:w-3/4">
-              <p className="text-gray-600">Full Stack Developer</p>
+              <p className="text-lg font-medium text-gray-800">
+                Full Stack Developer
+              </p>
             </div>
           </div>
 
           {/* Experience Item 2 */}
-          <div className="flex flex-col gap-6 p-8 bg-white border border-gray-100 shadow-sm md:flex-row rounded-2xl">
+          <div className="flex flex-col gap-6 p-8 transition-shadow bg-white border border-gray-100 shadow-sm md:flex-row rounded-2xl hover:shadow-md">
             <div className="md:w-1/4">
-              <h4 className="text-xl font-bold text-gray-900">Wendor</h4>
-              <p style={{ color: primaryColor }} className="font-medium">
+              <h4
+                className="text-xl font-extrabold text-gray-900"
+                style={headingFont}
+              >
+                Wendor
+              </h4>
+              <p
+                style={{ ...monoFont, color: primaryColor }}
+                className="mt-2 text-sm"
+              >
                 Dec 2021 - Aug 2022
               </p>
             </div>
-            <div className="space-y-4 md:w-3/4">
+            <div className="space-y-6 md:w-3/4">
               <div>
-                <h5 className="font-bold text-gray-800">
+                <h5
+                  className="text-lg font-bold text-gray-900"
+                  style={headingFont}
+                >
                   Dashboard & Kiosk APIs
                 </h5>
                 <ul className="mt-2 space-y-1 text-gray-600 list-disc list-inside">
@@ -197,7 +240,10 @@ export default function Portfolio() {
                 </ul>
               </div>
               <div>
-                <h5 className="mt-4 font-bold text-gray-800">
+                <h5
+                  className="text-lg font-bold text-gray-900"
+                  style={headingFont}
+                >
                   Payment & Admin Services
                 </h5>
                 <ul className="mt-2 space-y-1 text-gray-600 list-disc list-inside">
@@ -216,26 +262,36 @@ export default function Portfolio() {
           </div>
 
           {/* Experience Item 3 */}
-          <div className="flex flex-col gap-6 p-8 bg-white border border-gray-100 shadow-sm md:flex-row rounded-2xl">
+          <div className="flex flex-col gap-6 p-8 transition-shadow bg-white border border-gray-100 shadow-sm md:flex-row rounded-2xl hover:shadow-md">
             <div className="md:w-1/4">
-              <h4 className="text-xl font-bold text-gray-900">Code B</h4>
-              <p style={{ color: primaryColor }} className="font-medium">
+              <h4
+                className="text-xl font-extrabold text-gray-900"
+                style={headingFont}
+              >
+                Code B
+              </h4>
+              <p
+                style={{ ...monoFont, color: primaryColor }}
+                className="mt-2 text-sm"
+              >
                 Jun 2021 - Nov 2021
               </p>
             </div>
             <div className="md:w-3/4">
               <ul className="space-y-2 text-gray-600 list-disc list-inside">
                 <li>
-                  <strong>Chingari:</strong> Built explore page and admin
-                  dashboard. Integrated Razorpay (React, Node, MongoDB).
+                  <strong className="text-gray-900">Chingari:</strong> Built
+                  explore page and admin dashboard. Integrated Razorpay (React,
+                  Node, MongoDB).
                 </li>
                 <li>
-                  <strong>CreditVine:</strong> Maintained backend using Nest.js,
-                  built features and wrote Jest test cases.
+                  <strong className="text-gray-900">CreditVine:</strong>{" "}
+                  Maintained backend using Nest.js, built features and wrote
+                  Jest test cases.
                 </li>
                 <li>
-                  <strong>Timelogger:</strong> Maintained productivity app
-                  across frontend and backend.
+                  <strong className="text-gray-900">Timelogger:</strong>{" "}
+                  Maintained productivity app across frontend and backend.
                 </li>
               </ul>
             </div>
@@ -246,12 +302,12 @@ export default function Portfolio() {
       {/* Projects Section */}
       <section
         id="projects"
-        className="py-20 bg-white border-gray-200 border-y"
+        className="py-24 bg-white border-gray-200 border-y"
       >
         <div className="max-w-6xl px-6 mx-auto">
           <h3
-            className="mb-10 text-3xl font-bold text-center"
-            style={{ color: primaryColor }}
+            className="mb-12 text-3xl font-extrabold text-center"
+            style={{ ...headingFont, color: primaryColor }}
           >
             Featured Projects
           </h3>
@@ -264,14 +320,19 @@ export default function Portfolio() {
                 rel="noreferrer"
                 className="block group"
               >
-                <div className="h-full p-6 transition-all duration-300 border border-gray-100 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-xl">
-                  <h4 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-[#79AE6F] transition-colors">
-                    {project.name}
-                  </h4>
-                  <p className="mb-4 text-gray-600">{project.desc}</p>
+                <div className="flex flex-col justify-between h-full p-8 transition-all duration-300 border border-gray-100 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-xl">
+                  <div>
+                    <h4
+                      className="text-xl font-extrabold text-gray-900 mb-3 group-hover:text-[#79AE6F] transition-colors"
+                      style={headingFont}
+                    >
+                      {project.name}
+                    </h4>
+                    <p className="mb-6 text-gray-600">{project.desc}</p>
+                  </div>
                   <span
-                    className="font-semibold"
-                    style={{ color: primaryColor }}
+                    className="text-sm font-semibold tracking-wide"
+                    style={{ ...monoFont, color: primaryColor }}
                   >
                     View Project →
                   </span>
@@ -283,29 +344,35 @@ export default function Portfolio() {
       </section>
 
       {/* Education & Hobbies Section */}
-      <section className="grid max-w-6xl gap-12 px-6 py-20 mx-auto md:grid-cols-2">
+      <section className="grid max-w-6xl gap-16 px-6 py-24 mx-auto md:grid-cols-2">
         <div>
           <h3
-            className="mb-6 text-2xl font-bold"
-            style={{ color: primaryColor }}
+            className="mb-8 text-2xl font-extrabold"
+            style={{ ...headingFont, color: primaryColor }}
           >
             Education
           </h3>
           <div className="space-y-6">
             <div className="p-6 bg-white border border-gray-100 shadow-sm rounded-xl">
-              <h4 className="text-lg font-bold text-gray-900">
+              <h4
+                className="text-lg font-extrabold text-gray-900"
+                style={headingFont}
+              >
                 Master of Computer Application (MCA)
               </h4>
-              <p className="text-gray-500">
-                Pillai College of Engineering, Mumbai | 2022 - Present
+              <p className="mt-2 text-sm text-gray-500" style={monoFont}>
+                Pillai College of Engineering | 2022 - Present
               </p>
             </div>
             <div className="p-6 bg-white border border-gray-100 shadow-sm rounded-xl">
-              <h4 className="text-lg font-bold text-gray-900">
+              <h4
+                className="text-lg font-extrabold text-gray-900"
+                style={headingFont}
+              >
                 Bachelor of Computer Application (BCA)
               </h4>
-              <p className="text-gray-500">
-                CV RAMAN UNIVERSITY, Mumbai | 2018 - 2021
+              <p className="mt-2 text-sm text-gray-500" style={monoFont}>
+                CV RAMAN UNIVERSITY | 2018 - 2021
               </p>
             </div>
           </div>
@@ -313,16 +380,16 @@ export default function Portfolio() {
 
         <div>
           <h3
-            className="mb-6 text-2xl font-bold"
-            style={{ color: primaryColor }}
+            className="mb-8 text-2xl font-extrabold"
+            style={{ ...headingFont, color: primaryColor }}
           >
             Hobbies
           </h3>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-4" style={headingFont}>
             {["Coding", "Painting", "Listening to Music"].map((hobby, i) => (
               <span
                 key={i}
-                className="px-6 py-3 font-medium text-gray-700 bg-white border border-gray-200 rounded-full shadow-sm"
+                className="px-6 py-3 bg-white border border-gray-200 rounded-full text-gray-800 font-bold shadow-sm hover:border-[#79AE6F] transition-colors cursor-default"
               >
                 {hobby}
               </span>
@@ -332,31 +399,37 @@ export default function Portfolio() {
       </section>
 
       {/* Footer / Contact */}
-      <footer id="contact" className="py-12 text-center text-white bg-gray-900">
-        <h3 className="mb-6 text-2xl font-bold">Let's Connect</h3>
-        <div className="flex justify-center gap-6 mb-8">
+      <footer id="contact" className="py-16 text-center text-white bg-gray-900">
+        <h3 className="mb-8 text-3xl font-extrabold" style={headingFont}>
+          Let's Connect
+        </h3>
+        <div className="flex justify-center gap-8 mb-10">
           <a
             href="https://github.com/thisisshivanshpatel"
             className="transition-opacity hover:opacity-80"
+            target="_blank"
+            rel="noreferrer"
           >
             <img
               src="https://cdn-icons-png.flaticon.com/512/733/733553.png"
               alt="GitHub"
-              className="w-8 h-8 filter invert"
+              className="w-10 h-10 filter invert"
             />
           </a>
           <a
             href="https://www.linkedin.com/in/shivansh-patel-4915b4171/"
             className="transition-opacity hover:opacity-80"
+            target="_blank"
+            rel="noreferrer"
           >
             <img
               src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
               alt="LinkedIn"
-              className="w-8 h-8 filter invert"
+              className="w-10 h-10 filter invert"
             />
           </a>
         </div>
-        <p className="text-gray-500">
+        <p className="text-sm text-gray-500" style={monoFont}>
           © {new Date().getFullYear()} Shivansh Patel. All rights reserved.
         </p>
       </footer>
